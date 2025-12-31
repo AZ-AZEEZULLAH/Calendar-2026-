@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Calendar 2026</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <h1>📅 Calendar 2026</h1>
+
+  <div class="controls">
+    <button onclick="prevMonth()">⬅ Previous</button>
+    <span id="monthYear"></span>
+    <button onclick="nextMonth()">Next ➡</button>
+  </div>
+
+  <table class="calendar">
+    <thead>
+      <tr>
+        <th>Sun</th>
+        <th>Mon</th>
+        <th>Tue</th>
+        <th>Wed</th>
+        <th>Thu</th>
+        <th>Fri</th>
+        <th>Sat</th>
+      </tr>
+    </thead>
+    <tbody id="calendarBody"></tbody>
+  </table>
+
+  <script src="script.js"></script>
+</body>
+</html>
