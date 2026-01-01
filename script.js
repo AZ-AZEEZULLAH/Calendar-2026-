@@ -1,51 +1,34 @@
-var currentMonth = 0; // January
-var currentYear = 2026;
-var monthNames = [
-    "January", "February", "March", "April",
-    "May", "June", "July", "August",
-    "September", "October", "November", "December"
+var calendar = document.getElementById("calendar");
+var months = [
+    "January", "February", "March", "April", "May", "June",
+    "July", "August", "September", "October", "November", "December"
 ];
-function generateCalendar(month, year) {
-    var calendarBody = document.getElementById("calendarBody");
-    var monthYear = document.getElementById("monthYear");
-    calendarBody.innerHTML = "";
-    monthYear.innerText = "".concat(monthNames[month], " ").concat(year);
-    var firstDay = new Date(year, month, 1).getDay();
-    var daysInMonth = new Date(year, month + 1, 0).getDate();
-    var date = 1;
-    for (var i = 0; i < 6; i++) {
-        var row = document.createElement("tr");
-        for (var j = 0; j < 7; j++) {
-            var cell = document.createElement("td");
-            if (i === 0 && j < firstDay) {
-                cell.innerHTML = "";
-            }
-            else if (date > daysInMonth) {
-                break;
-            }
-            else {
-                cell.innerHTML = date.toString();
-                date++;
-            }
-            row.appendChild(cell);
-        }
-        calendarBody.appendChild(row);
+var days = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+months.forEach(function (month, index) {
+    var monthDiv = document.createElement("div");
+    monthDiv.className = "month";
+    var title = document.createElement("h2");
+    title.innerText = "".concat(month, " 2026");
+    monthDiv.appendChild(title);
+    var daysRow = document.createElement("div");
+    daysRow.className = "days";
+    days.forEach(function (d) {
+        var day = document.createElement("div");
+        day.className = "day";
+        day.innerText = d;
+        daysRow.appendChild(day);
+    });
+    var firstDay = new Date(2026, index, 1).getDay();
+    var totalDays = new Date(2026, index + 1, 0).getDate();
+    for (var i = 0; i < firstDay; i++) {
+        daysRow.appendChild(document.createElement("div"));
     }
-}
-function nextMonth() {
-    currentMonth++;
-    if (currentMonth > 11) {
-        currentMonth = 0;
+    for (var d = 1; d <= totalDays; d++) {
+        var date = document.createElement("div");
+        date.className = "date";
+        date.innerText = d.toString();
+        daysRow.appendChild(date);
     }
-    generateCalendar(currentMonth, currentYear);
-}
-function prevMonth() {
-    currentMonth--;
-    if (currentMonth < 0) {
-        currentMonth = 11;
-    }
-    generateCalendar(currentMonth, currentYear);
-}
-window.onload = function () {
-    generateCalendar(currentMonth, currentYear);
-};
+    monthDiv.appendChild(daysRow);
+    calendar.appendChild(monthDiv);
+});

@@ -1,62 +1,44 @@
-let currentMonth: number = 0; // January
-let currentYear: number = 2026;
+const calendar = document.getElementById("calendar") as HTMLElement;
 
-const monthNames: string[] = [
-  "January", "February", "March", "April",
-  "May", "June", "July", "August",
-  "September", "October", "November", "December"
+const months = [
+  "January","February","March","April","May","June",
+  "July","August","September","October","November","December"
 ];
 
-function generateCalendar(month: number, year: number): void {
-  const calendarBody = document.getElementById("calendarBody") as HTMLElement;
-  const monthYear = document.getElementById("monthYear") as HTMLElement;
+const days = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 
-  calendarBody.innerHTML = "";
-  monthYear.innerText = `${monthNames[month]} ${year}`;
+months.forEach((month, index) => {
+  const monthDiv = document.createElement("div");
+  monthDiv.className = "month";
 
-  const firstDay: number = new Date(year, month, 1).getDay();
-  const daysInMonth: number = new Date(year, month + 1, 0).getDate();
+  const title = document.createElement("h2");
+  title.innerText = `${month} 2026`;
+  monthDiv.appendChild(title);
 
-  let date: number = 1;
+  const daysRow = document.createElement("div");
+  daysRow.className = "days";
 
-  for (let i = 0; i < 6; i++) {
-    const row = document.createElement("tr");
+  days.forEach(d => {
+    const day = document.createElement("div");
+    day.className = "day";
+    day.innerText = d;
+    daysRow.appendChild(day);
+  });
 
-    for (let j = 0; j < 7; j++) {
-      const cell = document.createElement("td");
+  const firstDay = new Date(2026, index, 1).getDay();
+  const totalDays = new Date(2026, index + 1, 0).getDate();
 
-      if (i === 0 && j < firstDay) {
-        cell.innerHTML = "";
-      } else if (date > daysInMonth) {
-        break;
-      } else {
-        cell.innerHTML = date.toString();
-        date++;
-      }
-
-      row.appendChild(cell);
-    }
-
-    calendarBody.appendChild(row);
+  for (let i = 0; i < firstDay; i++) {
+    daysRow.appendChild(document.createElement("div"));
   }
-}
 
-function nextMonth(): void {
-  currentMonth++;
-  if (currentMonth > 11) {
-    currentMonth = 0;
+  for (let d = 1; d <= totalDays; d++) {
+    const date = document.createElement("div");
+    date.className = "date";
+    date.innerText = d.toString();
+    daysRow.appendChild(date);
   }
-  generateCalendar(currentMonth, currentYear);
-}
 
-function prevMonth(): void {
-  currentMonth--;
-  if (currentMonth < 0) {
-    currentMonth = 11;
-  }
-  generateCalendar(currentMonth, currentYear);
-}
-
-window.onload = () => {
-  generateCalendar(currentMonth, currentYear);
-};
+  monthDiv.appendChild(daysRow);
+  calendar.appendChild(monthDiv);
+});
